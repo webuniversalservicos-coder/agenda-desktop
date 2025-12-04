@@ -9,12 +9,12 @@ jobs:
 
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Instalar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Instalar dependências
         run: |
@@ -28,7 +28,7 @@ jobs:
           copy dist\agenda_app.exe dist_output\Agenda.exe
 
       - name: Enviar EXE como artefato
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Agenda-EXE
           path: dist_output/Agenda.exe
