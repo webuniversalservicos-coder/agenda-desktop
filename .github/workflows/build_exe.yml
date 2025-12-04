@@ -1,0 +1,34 @@
+name: Build Windows EXE - Agenda
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v3
+
+      - name: Instalar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requisitos.txt
+          pip install pyinstaller
+
+      - name: Compilar EXE
+        run: |
+          pyinstaller --onefile agenda_app.py
+          mkdir dist_output
+          copy dist\agenda_app.exe dist_output\Agenda.exe
+
+      - name: Enviar EXE como artefato
+        uses: actions/upload-artifact@v3
+        with:
+          name: Agenda-EXE
+          path: dist_output/Agenda.exe
